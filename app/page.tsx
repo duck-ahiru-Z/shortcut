@@ -1,191 +1,124 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
 
-export default function Home() {
-  const [os, setOs] = useState("windows");
-  
-  const osLabel = os === "windows" ? "Windows版" : "Mac版";
-  const osPrefix = os === "windows" ? "" : "mac-";
-
+export default function LandingPage() {
   return (
-    <main>
-      {/* ヒーローエリア */}
-      <div className="hero-card" style={{ marginBottom: "40px" }}>
-        <h1 className="hero-title">PC操作を劇的に高速化する実戦スキル</h1>
-        <p className="hero-desc">
-          ショートカットキー検定は、日常の業務や学習で頻繁に使われるショートカットキーの習得度を客観的に測定・評価するIBT試験です。マウス操作をキーボード操作に置き換えることで、業務効率化と生産性向上を図ることができます。
-        </p>
-      </div>
-
-      {/* 級別セクション */}
-      <div>
-        <h2 className="section-title">受験可能な試験一覧</h2>
-        <p style={{ fontSize: "15px", color: "var(--text-muted)", marginBottom: "24px", lineHeight: "1.6" }}>
-          現在のスキルレベルに合わせて、ご希望の試験をお選びください。初めての方は5級からの受験をおすすめします。
-        </p>
-        
-        {/* OS選択トグル */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '32px' }}>
-          <div style={{ display: 'flex', background: 'var(--card-bg)', borderRadius: '8px', padding: '4px', border: '1px solid var(--border-color)' }}>
-            <button 
-              onClick={() => setOs("windows")}
-              style={{ 
-                padding: '8px 32px', 
-                borderRadius: '6px',
-                border: 'none',
-                background: os === "windows" ? 'var(--primary-color)' : 'transparent',
-                color: os === "windows" ? 'white' : 'var(--text-color)',
-                fontWeight: os === "windows" ? 'bold' : 'normal',
-                cursor: 'pointer',
-                transition: 'all 0.2s',
-                fontSize: '15px'
-              }}
-            >
-              Windows
-            </button>
-            <button 
-              onClick={() => setOs("mac")}
-              style={{ 
-                padding: '8px 32px', 
-                borderRadius: '6px',
-                border: 'none',
-                background: os === "mac" ? 'var(--primary-color)' : 'transparent',
-                color: os === "mac" ? 'white' : 'var(--text-color)',
-                fontWeight: os === "mac" ? 'bold' : 'normal',
-                cursor: 'pointer',
-                transition: 'all 0.2s',
-                fontSize: '15px'
-              }}
-            >
-              Mac
-            </button>
-          </div>
+    <main style={{ paddingBottom: "80px" }}>
+      {/* ヒーローセクション */}
+      <section style={{ 
+        textAlign: 'center', 
+        padding: '60px 20px', 
+        background: 'linear-gradient(135deg, rgba(0,164,239,0.1) 0%, rgba(138,43,226,0.1) 100%)',
+        borderRadius: '16px',
+        marginBottom: '40px',
+        border: '1px solid var(--border-color)'
+      }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
+          <Image src="/logo.png" alt="Shortcut Key Exam Logo" width={120} height={120} style={{ objectFit: 'contain' }} />
         </div>
-        
-        <div className="grade-grid">
-          {/* 5級 */}
-          <div className="grade-card">
-            <div className="grade-header">
-              <span className="grade-badge badge-available">受験可能</span>
-              <h3 className="grade-title">5級 ({osLabel})</h3>
-              <p className="grade-desc">
-                基本的なファイルのコピー＆ペースト、保存、元に戻すなどの基礎操作など、すべてのPCユーザーが身につけるべき必須ショートカットキーを出題します。
-              </p>
-            </div>
-            <div>
-              <div className="grade-meta">
-                <p><strong>出題数:</strong> 30問 (実務: 5問)</p>
-                <p><strong>合格基準:</strong> 正答率80%以上</p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <Link href={`/exam?grade=${osPrefix}5kyu`} className="btn btn-primary">
-                  5級 知識試験を受験する
-                </Link>
-                <Link href={`/exam?grade=practical-${osPrefix}5kyu`} className="btn btn-primary" style={{ backgroundColor: "#8a2be2" }}>
-                  5級 実務試験に挑戦する
-                </Link>
-              </div>
-            </div>
+        <h1 style={{ fontSize: '36px', fontWeight: 'bold', marginBottom: '16px', lineHeight: 1.3 }}>
+          PC操作を劇的に高速化する<br />実戦スキル証明
+        </h1>
+        <p style={{ fontSize: '18px', color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto 32px', lineHeight: 1.6 }}>
+          ショートカットキー検定は、マウスに依存した操作から脱却し、
+          エンジニアやビジネスパーソンの生産性を底上げするための新しいIBT試験です。
+        </p>
+        <Link href="/exams" className="btn btn-primary" style={{ fontSize: '18px', padding: '16px 40px', borderRadius: '30px', backgroundColor: '#00a4ef' }}>
+          検定一覧・受験はこちら
+        </Link>
+      </section>
+
+      {/* 検定の特徴 */}
+      <section style={{ marginBottom: '60px' }}>
+        <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '40px' }}>ショートカットキー検定の3つの特徴</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+          
+          <div className="card" style={{ textAlign: 'center', padding: '32px 24px' }}>
+            <div style={{ fontSize: '48px', marginBottom: '16px' }}>🖱️🚫</div>
+            <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>暗記ではなく「実技」</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6 }}>
+              本検定の最大の特徴は、実際の画面を模した「実務シミュレータ」を採用している点です。頭で覚えるだけでなく、指が覚えているかを測ります。
+            </p>
           </div>
 
-          {/* 4級 */}
-          <div className="grade-card">
-            <div className="grade-header">
-              <span className="grade-badge badge-available">受験可能</span>
-              <h3 className="grade-title">4級 ({osLabel})</h3>
-              <p className="grade-desc">
-                ウィンドウ操作や文字の範囲選択、ブラウザの高度なタブ操作など、ワンランク上の実務向けショートカットキーを出題します。
-              </p>
-            </div>
-            <div>
-              <div className="grade-meta">
-                <p><strong>出題数:</strong> 30問 (実務: 5問)</p>
-                <p><strong>合格基準:</strong> 正答率80%以上</p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <Link href={`/exam?grade=${osPrefix}4kyu`} className="btn btn-primary">
-                  4級 知識試験を受験する
-                </Link>
-                <Link href={`/exam?grade=practical-${osPrefix}4kyu`} className="btn btn-primary" style={{ backgroundColor: "#8a2be2" }}>
-                  4級 実務試験に挑戦する
-                </Link>
-              </div>
-            </div>
+          <div className="card" style={{ textAlign: 'center', padding: '32px 24px' }}>
+            <div style={{ fontSize: '48px', marginBottom: '16px' }}>📖✨</div>
+            <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>圧倒的に充実した解説</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6 }}>
+              受験終了後には、全問題に対する丁寧な解説と、関連する便利なショートカットが提示されます。受験そのものが最高の学習になります。
+            </p>
           </div>
 
-          {/* 3級 */}
-          <div className="grade-card">
-            <div className="grade-header">
-              <span className="grade-badge badge-upcoming">テスト運用中</span>
-              <h3 className="grade-title">3級 ({osLabel})</h3>
-              <p className="grade-desc">【仮問題】WordやExcelなどの各アプリ固有の操作など、応用的なショートカットを出題予定です。</p>
-            </div>
-            <div>
-              <div className="grade-meta">
-                <p><strong>出題数:</strong> 30問 (実務: 5問)</p>
-                <p><strong>合格基準:</strong> 正答率80%以上</p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <Link href={`/exam?grade=${osPrefix}3kyu`} className="btn btn-primary">
-                  3級 知識試験を受験する
-                </Link>
-                <Link href={`/exam?grade=practical-${osPrefix}3kyu`} className="btn btn-primary" style={{ backgroundColor: "#8a2be2" }}>
-                  3級 実務試験に挑戦する
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* 2級 */}
-          <div className="grade-card">
-            <div className="grade-header">
-              <span className="grade-badge badge-upcoming">テスト運用中</span>
-              <h3 className="grade-title">2級 ({osLabel})</h3>
-              <p className="grade-desc">【仮問題】さらに高度な操作や、PCの設定周りのショートカットなどを出題予定です。</p>
-            </div>
-            <div>
-              <div className="grade-meta">
-                <p><strong>出題数:</strong> 30問 (実務: 5問)</p>
-                <p><strong>合格基準:</strong> 正答率80%以上</p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <Link href={`/exam?grade=${osPrefix}2kyu`} className="btn btn-primary">
-                  2級 知識試験を受験する
-                </Link>
-                <Link href={`/exam?grade=practical-${osPrefix}2kyu`} className="btn btn-primary" style={{ backgroundColor: "#8a2be2" }}>
-                  2級 実務試験に挑戦する
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* 1級 */}
-          <div className="grade-card">
-            <div className="grade-header">
-              <span className="grade-badge badge-upcoming">テスト運用中</span>
-              <h3 className="grade-title">1級 ({osLabel})</h3>
-              <p className="grade-desc">【仮問題】あらゆるアプリをマウスなしで操作する、プロフェッショナル向けの最難関試験です。</p>
-            </div>
-            <div>
-              <div className="grade-meta">
-                <p><strong>出題数:</strong> 30問 (実務: 5問)</p>
-                <p><strong>合格基準:</strong> 正答率80%以上</p>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <Link href={`/exam?grade=${osPrefix}1kyu`} className="btn btn-primary">
-                  1級 知識試験を受験する
-                </Link>
-                <Link href={`/exam?grade=practical-${osPrefix}1kyu`} className="btn btn-primary" style={{ backgroundColor: "#8a2be2" }}>
-                  1級 実務試験に挑戦する
-                </Link>
-              </div>
-            </div>
+          <div className="card" style={{ textAlign: 'center', padding: '32px 24px' }}>
+            <div style={{ fontSize: '48px', marginBottom: '16px' }}>⚡️💻</div>
+            <h3 style={{ fontSize: '20px', marginBottom: '12px' }}>即効性のあるスキル</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6 }}>
+              明日からの業務や開発で即座に使えるスキルのみを厳選。Windows / Mac 両方の環境にネイティブ対応し、あなたのOSに合わせた出題を行います。
+            </p>
           </div>
 
         </div>
-      </div>
+      </section>
+
+      {/* 試験の効果 */}
+      <section style={{ marginBottom: '60px', padding: '40px', background: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--border-color)' }}>
+        <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '32px' }}>この試験を受ける効果・メリット</h2>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '800px', margin: '0 auto' }}>
+          <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+            <div style={{ background: 'rgba(0, 164, 239, 0.1)', color: '#00a4ef', padding: '8px 12px', borderRadius: '8px', fontWeight: 'bold' }}>1</div>
+            <div>
+              <h4 style={{ fontSize: '18px', marginBottom: '8px' }}>作業スピードの劇的な向上</h4>
+              <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6 }}>キーボードから手を離してマウスに持ち替える時間は、1回あたり約1〜2秒と言われています。これを1日数百回削減することで、年間で数十時間の時短に繋がります。</p>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+            <div style={{ background: 'rgba(138, 43, 226, 0.1)', color: '#8a2be2', padding: '8px 12px', borderRadius: '8px', fontWeight: 'bold' }}>2</div>
+            <div>
+              <h4 style={{ fontSize: '18px', marginBottom: '8px' }}>エンジニア・クリエイターの「基礎体力」構築</h4>
+              <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6 }}>エディタの操作、ターミナルの操作、ブラウザでの調査。すべてのIT業務の根底にあるPC操作を最適化することは、タイピング速度を上げるのと同じくらい重要な基礎スキルです。</p>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+            <div style={{ background: 'rgba(39, 201, 63, 0.1)', color: '#27c93f', padding: '8px 12px', borderRadius: '8px', fontWeight: 'bold' }}>3</div>
+            <div>
+              <h4 style={{ fontSize: '18px', marginBottom: '8px' }}>客観的なスキルの証明</h4>
+              <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.6 }}>「PC操作が得意です」という曖昧なアピールを、「ショートカットキー検定○級取得」という客観的な指標に変えることができます。就職活動や自己研鑽の目標として最適です。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ステップアップ */}
+      <section style={{ marginBottom: '60px' }}>
+        <h2 className="section-title" style={{ textAlign: 'center', marginBottom: '40px' }}>受験のステップアップ</h2>
+        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          {[
+            { grade: '5級', desc: '基礎操作 (全ユーザー向け)', color: '#6c757d' },
+            { grade: '4級', desc: '実務・ウィンドウ操作', color: '#00a4ef' },
+            { grade: '3級', desc: 'アプリ別応用 (準備中)', color: '#27c93f' },
+            { grade: '2級', desc: '高度・設定操作 (準備中)', color: '#ffbd2e' },
+            { grade: '1級', desc: '完全マウスレス (準備中)', color: '#ff5f56' },
+          ].map((g, i) => (
+            <div key={i} style={{ 
+              background: 'var(--card-bg)', border: `1px solid ${g.color}`, borderRadius: '12px', 
+              padding: '24px', width: '220px', textAlign: 'center',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
+            }}>
+              <div style={{ fontSize: '24px', fontWeight: 'bold', color: g.color, marginBottom: '8px' }}>{g.grade}</div>
+              <div style={{ fontSize: '14px', color: 'var(--text-color)' }}>{g.desc}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section style={{ textAlign: 'center', padding: '40px', background: 'linear-gradient(135deg, rgba(138,43,226,0.1) 0%, rgba(0,164,239,0.1) 100%)', borderRadius: '16px' }}>
+        <h2 style={{ fontSize: '28px', fontWeight: 'bold', marginBottom: '24px' }}>今すぐ実力を試してみませんか？</h2>
+        <Link href="/exams" className="btn btn-primary" style={{ fontSize: '20px', padding: '16px 48px', borderRadius: '30px', backgroundColor: '#8a2be2' }}>
+          無料で受験する
+        </Link>
+      </section>
+
     </main>
   );
 }
