@@ -19,7 +19,7 @@ test.describe('5kyu Exams', () => {
     await page.getByRole('button', { name: '試験を開始する' }).click();
 
     // 4. 問題画面 (全10問)
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 30; i++) {
       // 選択肢の最初のものをクリックし続ける
       await expect(page.locator('#exam-screen')).toBeVisible({ timeout: 10000 });
       // 選択肢ボタンの中で、一番最初のものをクリックする
