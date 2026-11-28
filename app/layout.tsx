@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import AhiruAnalytics from "./AhiruAnalytics";
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
@@ -69,6 +71,7 @@ export default function RootLayout({
           &copy; 2026 Shortcut Key Certification. All Rights Reserved.
         </footer>
         <Analytics />
+        <Suspense fallback={null}><AhiruAnalytics /></Suspense>
       </body>
     </html>
   );
