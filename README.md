@@ -1,52 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ショートカットキー検定
 
-## Getting Started
+Windows / Macのショートカットキーを、知識問題と実務シミュレーターで確認するIBT試験アプリです。Next.js、React、TypeScript、Firebaseを利用します。
 
-First, run the development server:
+HTML版の [shortcutkey-exam](https://github.com/duck-ahiru-Z/shortcutkey-exam) とは別の実装です。
 
-```bash
+## 主な機能
+
+- OSと級を選んで知識試験・実務試験を受験
+- ブラウザやOffice風の操作画面、仮想キーボードを使った出題
+- 採点、回答の振り返り、合格証書の表示・出力
+- 試験結果の保存、管理画面での問題・結果の確認
+
+級の基本設定は `config/grades.ts`、実際に開始する試験の構成・問題取得・採点は `actions/exam.ts` を確認してください。すべてのOS・級が常に同じ公開状況とは限らないため、画面上で受験可能なものを利用します。
+
+## ローカル開発
+
+Node.js 20.9以上とnpmを用意し、リポジトリのルートで実行します。
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000/ を開きます。終了は Ctrl+C です。必要な外部サービスの設定は以下を参照してください。
 
-## Browser tests
+```sh
+npm run lint
+npm run build
+npm start
+```
 
-The Playwright suite covers every published Windows knowledge grade, the published Mac knowledge grades (4 and 5), and every Windows/Mac practical grade. Practical exams are completed through grading, and the suite also checks the OS-specific virtual keyboard, the 30-minute limit, and mobile layouts.
+`npm start` はビルド後に実行します。
 
-```bash
+## 環境変数
+
+`.env.local` に開発用Firebaseの設定を保存します。
+
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+- `NEXT_PUBLIC_FIREBASE_APP_ID`
+- `NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID`
+
+サーバー側では `SECRET_KEY` を試験データの署名、`ADMIN_PASSWORD` を管理ログインに使用します。自分の環境用の値を設定し、クライアント公開用の `NEXT_PUBLIC_` 変数には入れないでください。
+
+Firestoreの試験構成・問題と試験結果を利用します。コードには一部の同梱問題へのフォールバックもありますが、Firebaseを含む本番同等の動作を保証するものではありません。Firestoreのルールは別途管理してください。
+
+## ブラウザテスト
+
+既存のPlaywrightテストはWindowsの公開知識級、Macの公開知識級（4・5級）、Windows / Macの実務級、仮想キーボード、30分制限、モバイル表示などを対象にしています。
+
+```sh
+npx playwright install chromium
 npx playwright test
 ```
 
-For a quicker Mac/practical smoke check, run one grade file:
+5級のファイルだけを実行する場合:
 
-```bash
+```sh
 npx playwright test tests/5kyu.spec.ts
 ```
 
-Test submissions use the identifiable name `Codex テスト`. Failed tests retain a screenshot and Playwright trace under `test-results/`.
+`playwright.config.ts` がlocalhost:3000で開発サーバーを起動します。既存のサーバーを再利用する場合もあります。テストの送信者名は `Codex テスト` で、設定したFirestoreに試験記録が書き込まれる場合があるため、開発用の接続先を使ってください。失敗時のスクリーンショット・トレースは `test-results/` に残ります。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 主な構成
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/`: 受験案内、試験、結果、管理画面等のルート
+- `components/exam/`: 試験画面、仮想キーボード、合格証書
+- `components/exam/mocks/`: 実務試験の操作画面
+- `actions/exam.ts`: 問題取得、署名、採点、結果保存
+- `actions/admin.ts`: 管理操作
+- `lib/firebase.ts`: Firebase初期化
+- `config/grades.ts`: 級の基本設定
+- `tests/`: Playwrightテスト
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+本物の受験者の氏名・回答・結果、`.env.local`、管理パスワード、署名鍵はGitに追加しないでください。
